@@ -1,0 +1,39 @@
+name: CI
+on:
+  push: { branches: [main] }
+  # pull_request, not pull_request_target: code from forks must never see secrets.
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix: { node: ["22.18", "24"] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - run: corepack enable
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm --dir examples/scenarios exec neuron test --ci
+      - uses: ./integrations/github-actions
+        with: { working-directory: examples/helios }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neuron-report-node-${{ matrix.node }}
+          path: examples/helios/neuron-report
+  lab:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      # The core has no dependencies; training tests are skipped without the train extra.
+      - run: pip install -e "sdk/python[dev]"
+      - run: python -m pytest sdk/python

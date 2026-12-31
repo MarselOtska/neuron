@@ -1,0 +1,31 @@
+name: NEURON
+description: Replay recorded agent tests, compare with the baseline, and write a job summary. Needs no credentials.
+inputs:
+  working-directory:
+    description: Directory containing neuron.config.ts. Dependencies must already be installed there.
+    default: "."
+  baseline:
+    description: Committed report that supplies both the recordings and the comparison.
+    default: neuron.baseline.json
+  agent:
+    description: Configured agent to test. Empty uses the default agent.
+    default: ""
+  output:
+    description: Directory for report.json, junit.xml and report.html, relative to working-directory.
+    default: neuron-report
+runs:
+  using: composite
+  steps:
+    # Inputs travel through env so that their text is never parsed as shell.
+    - shell: bash
+      working-directory: ${{ inputs.working-directory }}
+      env:
+        NEURON_BASELINE: ${{ inputs.baseline }}
+        NEURON_AGENT: ${{ inputs.agent }}
+        NEURON_OUTPUT: ${{ inputs.output }}
+      run: |
+        args=(test --ci "--replay=$NEURON_BASELINE" "--baseline=$NEURON_BASELINE"
+          "--json=$NEURON_OUTPUT/report.json" "--junit=$NEURON_OUTPUT/junit.xml"
+          "--html=$NEURON_OUTPUT/report.html" "--summary=$GITHUB_STEP_SUMMARY")
+        if [ -n "$NEURON_AGENT" ]; then args+=("--agent=$NEURON_AGENT"); fi
+        npx --no-install neuron "${args[@]}"

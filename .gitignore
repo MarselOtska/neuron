@@ -1,0 +1,13 @@
+node_modules/
+dist/
+*.tsbuildinfo
+.neuron/
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.DS_Store
+neuron-report/
+examples/invoice-lora/data/raw.jsonl
+examples/invoice-lora/adapter/
+.neuron-lab/

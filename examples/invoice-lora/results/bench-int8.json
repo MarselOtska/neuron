@@ -1,0 +1,14 @@
+{
+  "requests": 30,
+  "new_tokens": 32,
+  "threads": 4,
+  "device": "cpu",
+  "ttft_ms_p50": 107.71995799950673,
+  "ttft_ms_p95": 315.49775000166846,
+  "latency_ms_p50": 5905.115624997052,
+  "latency_ms_p95": 12418.953417000012,
+  "decode_tokens_per_s_p50": 5.364623841970608,
+  "weights_bytes": 220537595,
+  "process_peak_rss_bytes": 961544192,
+  "load_average_1m": 10.67431640625
+}

@@ -1,0 +1,37 @@
+{
+  "source_sha256": "caa82adb3b58191b0ea14468d40b6b439e75fa771e54833523dab029ebe12775",
+  "seed": 1,
+  "near_duplicate_threshold": 0.9,
+  "raw_rows": 2000,
+  "dropped": {},
+  "splits": {
+    "train": {
+      "rows": 1418,
+      "groups": [
+        "layout-0",
+        "layout-1",
+        "layout-2",
+        "layout-3",
+        "layout-4",
+        "layout-5",
+        "layout-7"
+      ],
+      "sha256": "dee1722c605920c1d8297fbdb657fdf79b3337821f081664e516cde67098be39"
+    },
+    "val": {
+      "rows": 189,
+      "groups": [
+        "layout-9"
+      ],
+      "sha256": "296091312aeaaaa94191dc714fb25d0bbb5c6d2eb441eccc5985bae5abc3d22e"
+    },
+    "test": {
+      "rows": 393,
+      "groups": [
+        "layout-6",
+        "layout-8"
+      ],
+      "sha256": "30afec484fa72f2104cd02151699742fde5fb066070975a504c55dc7beaec283"
+    }
+  }
+}

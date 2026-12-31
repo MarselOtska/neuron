@@ -1,0 +1,7 @@
+{
+  "name": "scenarios",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "neuron test" },
+  "dependencies": { "@neuron-ai/cli": "workspace:*", "@neuron-ai/test": "workspace:*" }
+}

@@ -1,0 +1,107 @@
+{
+  "measuredAt": "2026-12-31T17:21:49.126Z",
+  "machine": {
+    "cpu": "Apple M4",
+    "cores": 10,
+    "memoryGiB": 16,
+    "os": "darwin 27.3.0 arm64",
+    "node": "v24.13.0"
+  },
+  "loadAverage": {
+    "before": [
+      10.67431640625,
+      12.03466796875,
+      10.72998046875
+    ],
+    "after": [
+      8.59228515625,
+      11.50927734375,
+      10.56494140625
+    ]
+  },
+  "timings": {
+    "bare node process (floor)": {
+      "samples": 15,
+      "minMs": 19.27,
+      "medianMs": 23.11,
+      "maxMs": 31.62
+    },
+    "neuron --version (process start to exit)": {
+      "samples": 15,
+      "minMs": 64.98,
+      "medianMs": 87.85,
+      "maxMs": 103.42
+    },
+    "0 replayed tests, in process": {
+      "samples": 15,
+      "minMs": 0.01,
+      "medianMs": 0.02,
+      "maxMs": 0.07
+    },
+    "100 replayed tests, in process": {
+      "samples": 15,
+      "minMs": 6.6,
+      "medianMs": 9.98,
+      "maxMs": 20.07
+    },
+    "1000 replayed tests, in process": {
+      "samples": 15,
+      "minMs": 58.32,
+      "medianMs": 67.63,
+      "maxMs": 83.36
+    },
+    "64 tests with one 20 ms tool, concurrency 1": {
+      "samples": 5,
+      "minMs": 1337.64,
+      "medianMs": 1343.35,
+      "maxMs": 1347.4
+    },
+    "64 tests with one 20 ms tool, concurrency 8": {
+      "samples": 5,
+      "minMs": 166.07,
+      "medianMs": 169.14,
+      "maxMs": 170.86
+    },
+    "64 tests with one 20 ms tool, concurrency 32": {
+      "samples": 5,
+      "minMs": 41.6,
+      "medianMs": 43.06,
+      "maxMs": 43.69
+    },
+    "emit 10,000 trace events": {
+      "samples": 15,
+      "minMs": 9.17,
+      "medianMs": 10.39,
+      "maxMs": 15.39
+    },
+    "parse and validate a 1,000-test report": {
+      "samples": 15,
+      "minMs": 11.04,
+      "medianMs": 12.41,
+      "maxMs": 15.45
+    },
+    "diff two 1,000-test runs": {
+      "samples": 15,
+      "minMs": 6,
+      "medianMs": 6.23,
+      "maxMs": 7.35
+    },
+    "save a 1,000-test run (in-memory SQLite)": {
+      "samples": 15,
+      "minMs": 7.65,
+      "medianMs": 8.08,
+      "maxMs": 10.23
+    }
+  },
+  "sizes": {
+    "1,000-test report JSON": {
+      "bytes": 5232353,
+      "gzipBytes": 616689
+    },
+    "1,000-test HTML report": {
+      "bytes": 5282037,
+      "gzipBytes": 633553
+    }
+  },
+  "peakRssMiB": 372
+}

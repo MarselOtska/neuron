@@ -1,0 +1,11 @@
+{
+  "name": "@neuron-ai/test",
+  "version": "0.1.0",
+  "description": "Test API, assertions and runner for AI agents",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "engines": { "node": ">=22.18" },
+  "dependencies": { "@neuron-ai/core": "workspace:*", "zod": "4.6.7" }
+}

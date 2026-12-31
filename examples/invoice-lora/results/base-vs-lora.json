@@ -1,0 +1,39 @@
+{
+  "overall": {
+    "n": 393,
+    "baseline": 0.0,
+    "candidate": 0.7302798982188295,
+    "delta_ci95": [
+      0.6870229007633588,
+      0.7760814249363868
+    ],
+    "p_value": 8.043058733543795e-87,
+    "verdict": "improved"
+  },
+  "slices": {
+    "layout-6": {
+      "n": 208,
+      "baseline": 0.0,
+      "candidate": 0.9951923076923077,
+      "delta_ci95": [
+        0.9855769230769231,
+        1.0
+      ],
+      "p_value": 9.723461371658034e-63,
+      "verdict": "improved"
+    },
+    "layout-8": {
+      "n": 185,
+      "baseline": 0.0,
+      "candidate": 0.43243243243243246,
+      "delta_ci95": [
+        0.3621621621621622,
+        0.5027027027027027
+      ],
+      "p_value": 1.6543612251060553e-24,
+      "verdict": "improved"
+    }
+  },
+  "regressed_slices": [],
+  "passed": true
+}

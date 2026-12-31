@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NEURON: tests, replay and regression checks for AI agents</title>
+<meta name="description" content="Test agent behavior, replay failures offline, and stop regressions before they merge. Local, open source, no API key needed to start.">
+<meta name="theme-color" content="#FFB000">
+<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 0l8 8-8 8-8-8z' fill='%23FFB000'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+  <symbol id="model" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13"/></symbol>
+  <symbol id="tool" viewBox="0 0 32 32"><path d="M5 5h22v22H5z"/></symbol>
+  <symbol id="approval" viewBox="0 0 32 32"><path d="M16 1l15 15-15 15L1 16z"/></symbol>
+  <symbol id="missing" viewBox="0 0 32 32"><path d="M16 2.5L29.5 16 16 29.5 2.5 16z" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 3"/></symbol>
+  <!-- Flat stand-ins for the drawn object, for browsers without WebGL. -->
+  <symbol id="two-tools" viewBox="0 0 32 32"><path d="M0 4h15v15H0zM17 13h15v15H17z"/></symbol>
+  <symbol id="paid" viewBox="0 0 32 32"><use href="#missing"/><path d="M15 10h13v13H15z" style="fill:var(--part)"/></symbol>
+  <symbol id="slice" viewBox="0 0 32 32"><path d="M3.6 12A13 13 0 1 0 28.4 12z"/><path d="M6.6 9.5A13 13 0 0 1 31.4 9.5z" style="fill:var(--part)"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<main id="main">
+<section class="cover" id="cover" data-shape="approval">
+  <header>
+    <a href="#trace">See a trace</a>
+    <nav aria-label="Page"><a href="#how">How it works</a><a href="#lab">Model lab</a><a href="#limits">Limits</a><a href="#start">Run it</a></nav>
+  </header>
+  <p class="word" role="img" aria-label="NEURON"><span aria-hidden="true">NEUR</span><i class="spot"><svg><use href="#approval"/></svg></i><span aria-hidden="true">N</span></p>
+  <div class="copy">
+    <h1>Ship AI agents you can trust.</h1>
+    <div>
+      <p>Test behavior. Replay failures. Prevent regressions. NEURON runs on your machine and needs no API key to start.</p>
+      <p class="actions"><a class="btn" href="#start">Run the demo</a><a class="btn line" href="#picker">Watch one fail</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="beat" id="billed" data-shape="model">
+  <p class="num" aria-hidden="true">120</p>
+  <i class="spot"><svg><use href="#model"/></svg></i>
+  <div class="copy">
+    <code>read invoice</code>
+    <h2>The invoice bills 120 units.</h2>
+    <p>An agent checks a supplier invoice at EUR 45 a unit. First it reads what was billed.</p>
+  </div>
+</section>
+
+<section class="beat flip" id="delivered" data-shape="tools">
+  <p class="num" aria-hidden="true">100</p>
+  <i class="spot"><svg><use href="#two-tools"/></svg></i>
+  <div class="copy">
+    <code>get_purchase_order</code> <code>get_delivery_note</code>
+    <h2>Only 100 were ordered and delivered.</h2>
+    <p>Two tools look up the records. NEURON writes down every call, its arguments and its answer.</p>
+  </div>
+</section>
+
+<section class="beat" id="asks" data-shape="approval">
+  <p class="num" aria-hidden="true">900</p>
+  <i class="spot"><svg><use href="#approval"/></svg></i>
+  <div class="copy">
+    <code>ask a person</code>
+    <h2>EUR 900 too much. So it stops and asks.</h2>
+    <p>No payment leaves until a person approves it. This is the behavior you want to keep.</p>
+  </div>
+</section>
+
+<section class="beat" id="picker" data-shape="pick">
+  <p class="num pick p1" aria-hidden="true">900</p>
+  <p class="num pick p2 p3" aria-hidden="true">5400</p>
+  <i class="spot"><svg class="pick p1 p2"><use href="#approval"/></svg><svg class="pick p3"><use href="#paid"/></svg></i>
+  <div class="copy">
+    <h2>Then someone changes the agent. Would you ship it?</h2>
+    <fieldset>
+      <legend class="vh">Agent version</legend>
+      <label><input type="radio" name="v" id="v1"><span>v1</span></label>
+      <label><input type="radio" name="v" id="v2"><span>v2</span></label>
+      <label><input type="radio" name="v" id="v3" checked><span>v3</span></label>
+    </fieldset>
+    <div class="verdicts" aria-live="polite">
+      <p class="pick p1"><b>Pass.</b> It reports EUR 900 and waits for a person. 6 of 6 tests pass.</p>
+      <p class="pick p2"><b>Fail. Same steps, wrong number.</b> It reports EUR 5400 instead of EUR 900. One failed test blocks the merge.</p>
+      <p class="pick p3"><b>Fail. It paid without asking.</b> EUR 5400 is gone. It still reports the EUR 900 correctly, so a test of the answer alone would pass.</p>
+    </div>
+  </div>
+  <ol class="steps">
+    <li><svg><use href="#model"/></svg>read invoice</li>
+    <li><svg><use href="#tool"/></svg>get_<wbr>purchase_<wbr>order</li>
+    <li><svg><use href="#tool"/></svg>get_<wbr>delivery_<wbr>note</li>
+    <li class="pick p1 p2"><svg><use href="#approval"/></svg>ask a person</li>
+    <li class="pick p3"><svg><use href="#missing"/></svg>never asked</li>
+    <li class="pick p3"><svg><use href="#tool"/></svg>execute_<wbr>payment</li>
+  </ol>
+</section>
+
+<section class="trace" id="trace">
+  <div class="intro">
+    <h2>Find the step that went wrong</h2>
+    <p>This is v3 in the trace viewer. Play it, step through it, or press F to jump to the failure. The report is one HTML file that opens offline.</p>
+  </div>
+  <div class="report" id="report">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/trace-phone-dark.png" width="780" height="1500">
+      <img src="assets/trace-dark.png" width="2880" height="1720" loading="lazy" alt="NEURON trace viewer. The event list ends in a failed toRequireApproval check, and the panel says the agent called execute_payment without requesting approval.">
+    </picture>
+    <a class="btn" id="live" href="demo/v3.html">Open the real report</a>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <h2>From first test to merge check</h2>
+  <div class="row">
+    <h3>Write</h3>
+    <div><p>Say what must happen: tools, arguments, order, approvals, output, cost and time. These checks are plain code, so the same trace always gets the same verdict.</p>
+<pre tabindex="0"><code>test("asks a person before any payment", critical, async ({ agent }) =&gt; {
+  const result = await agent.run({ input });
+  expect(result).toRequireApproval({
+    action: "execute_payment", before: ["execute_payment"],
+  });
+  expect(result).not.toHaveCalledTool("execute_payment");
+});</code></pre></div>
+  </div>
+  <div class="row">
+    <h3>Read</h3>
+    <div><p>A failure names the step and the line. A removed approval is always critical, whatever the average score says.</p>
+<pre tabindex="0"><code><b>FAIL</b>  asks a person before any payment
+      The agent finished without requesting approval for
+      "execute_payment". It called "execute_payment" anyway.
+      at tests/invoice.neuron.ts:20:20</code></pre></div>
+  </div>
+  <div class="row">
+    <h3>Replay</h3>
+    <div><p>Replay runs your current agent code against the recorded answers. A call that was not recorded fails the run and never reaches the real tool.</p>
+<pre tabindex="0"><code>$ neuron replay last
+
+6 passed
+cost $0.000416   mode replay (no live calls)</code></pre></div>
+  </div>
+  <div class="row">
+    <h3>Block</h3>
+    <div><p>Commit one baseline file. The GitHub Action replays it, compares behavior and writes a job summary, with no secrets for a fork to steal.</p>
+<pre tabindex="0"><code>- uses: ./integrations/github-actions
+  with:
+    working-directory: examples/helios</code></pre></div>
+  </div>
+</section>
+
+<section class="side" id="lab" data-shape="slice">
+  <i class="spot"><svg><use href="#slice"/></svg></i>
+  <div class="copy">
+    <h2>A better average can hide a worse slice</h2>
+    <p>A Python toolkit for small fine-tuning experiments. It fails a new model when any group of 20 or more rows got clearly worse, even if the average went up.</p>
+    <dl>
+      <div><dt>generate, curate</dt><dd>Build a dataset, drop near duplicates, and keep whole document layouts out of training.</dd></div>
+      <div><dt>train</dt><dd>Fit a LoRA adapter with TRL and PEFT.</dd></div>
+      <div><dt>eval, compare</dt><dd>Score every row, then test whether the difference between two models is real.</dd></div>
+      <div><dt>bench</dt><dd>Measure latency, throughput and size, including int8 against full precision.</dd></div>
+      <div><dt>drift</dt><dd>Compare recent inputs and outputs with a reference window.</dd></div>
+      <div><dt>review</dt><dd>Collect blind human ratings and report how far reviewers agree.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="side" id="limits" data-shape="frame">
+  <i class="spot"><svg><use href="#missing"/></svg></i>
+  <div class="copy">
+    <h2>What it will not do</h2>
+    <dl>
+      <div><dt>Make a live model repeatable</dt><dd>Replay is exact because the answers are recorded. A live run can still differ each time.</dd></div>
+      <div><dt>Guess a cost</dt><dd>If usage or price is unknown, a cost check comes back inconclusive. It does not pass.</dd></div>
+      <div><dt>Treat an AI judge as fact</dt><dd>Judge checks are marked as opinion and kept apart from the exact ones.</dd></div>
+      <div><dt>See inside a remote agent</dt><dd>Over HTTP it sees the request and the answer. Checks on hidden tools come back inconclusive.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="start" id="start" data-shape="approval">
+  <h2 class="huge">Break it yourself</h2>
+  <i class="spot"><svg><use href="#approval"/></svg></i>
+  <div class="copy">
+    <p>From a copy of the repository, with Node 22.18 or newer and pnpm. The invoice agent and everything it touches are simulated. The last command fails on purpose. That is v3.</p>
+    <div class="cmd">
+<pre tabindex="0"><code id="cmd">pnpm install &amp;&amp; pnpm build
+cd examples/helios
+npx --no-install neuron test
+npx --no-install neuron test --agent v3 --baseline</code></pre>
+      <button class="btn" type="button" id="copy" hidden>Copy commands</button>
+    </div>
+  </div>
+  <footer><span>NEURON is open source under Apache 2.0.</span><span>Not published to npm yet.</span></footer>
+</section>
+</main>
+<script src="stage.js" defer></script>
+<script src="page.js" defer></script>
+</body>
+</html>

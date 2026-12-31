@@ -1,0 +1,11 @@
+{
+  "name": "@neuron-ai/core",
+  "version": "0.1.0",
+  "description": "Trace, replay, budget and diff engine for NEURON",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "files": ["dist"],
+  "engines": { "node": ">=22.18" },
+  "dependencies": { "zod": "4.6.7" }
+}

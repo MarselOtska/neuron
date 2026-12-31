@@ -1,0 +1,19 @@
+{
+  "name": "neuron-monorepo",
+  "private": true,
+  "type": "module",
+  "license": "Apache-2.0",
+  "packageManager": "pnpm@12.9.1",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "tsc -b packages/core packages/test packages/cli",
+    "typecheck": "pnpm build && tsc -p examples/helios && tsc -p examples/scenarios",
+    "test": "pnpm build && vitest run",
+    "bench": "pnpm build && node benchmarks/run.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.5",
+    "typescript": "7.1.2",
+    "vitest": "5.1.2"
+  }
+}

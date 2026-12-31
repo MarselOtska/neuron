@@ -1,0 +1,34 @@
+{
+  "name": "@neuron-ai/cli",
+  "version": "0.1.0",
+  "description": "NEURON command line and reporters",
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "bin",
+    "assets"
+  ],
+  "engines": {
+    "node": ">=22.18"
+  },
+  "bin": {
+    "neuron": "./bin/neuron.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "2.6.0",
+    "@neuron-ai/core": "workspace:*",
+    "@neuron-ai/test": "workspace:*",
+    "commander": "15.1.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "2.6.0"
+  }
+}
