@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-31. Version 0.1.0, not published, deployed or committed.
+Updated 2026-12-31. Version 0.1.0, not published to npm or deployed. `.github/workflows/pages.yml` puts `site/` on GitHub Pages once the repository is on GitHub; it has not run yet.
 
 You can write a test, see it fail, inspect the trace, replay it offline and verify the fix. The model lab runs from dataset to LoRA adapter to comparison.
 

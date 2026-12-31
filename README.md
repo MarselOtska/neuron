@@ -4,6 +4,12 @@ Ship AI agents you can trust. Test behavior. Replay failures. Prevent regression
 
 NEURON is an open-source test framework for AI agents. It checks what an agent did, not only what it said: which tools it called, in what order, with which arguments, and whether it asked a person first. It runs on your machine and needs no account, API key or Docker to start.
 
+**[Live page](https://marselotska.github.io/neuron/)** | **[Live trace report](https://marselotska.github.io/neuron/demo/v3.html)**
+
+[![The NEURON website cover](docs/images/site-cover.jpg)](https://marselotska.github.io/neuron/)
+
+`#typescript` `#nodejs` `#python` `#ai-agents` `#llm` `#testing` `#evals` `#observability` `#record-replay` `#mcp` `#github-actions` `#sqlite` `#webgl2` `#lora` `#pytorch` `#vitest` `#pnpm`
+
 ![A failed test in the trace viewer. The agent called execute_payment without asking for approval.](site/assets/trace-dark.png)
 
 > Version 0.1.0. Not published to npm yet, so the commands below work from a copy of this repository. See [PROJECT_STATUS.md](PROJECT_STATUS.md) for what has been verified.
@@ -28,6 +34,16 @@ npx --no-install neuron ui
 ```
 
 The first command fails on purpose. Its answer is still EUR 900, so a test of the answer alone would pass. The second opens the trace.
+
+## See it
+
+| The agent asks a person | A new version pays without asking |
+|---|---|
+| ![The approval step, drawn as a solid diamond over the number 900](docs/images/site-approval.jpg) | ![Version 3 pays EUR 5400, so the approval is drawn as a broken outline](docs/images/site-versions.jpg) |
+
+The report shows the same thing. A dashed diamond marks the approval that was never requested.
+
+![The report overview: two tests broke a policy](docs/images/viewer-light.jpg)
 
 ## Write a test
 
