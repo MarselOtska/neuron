@@ -4,7 +4,6 @@ No dates. Order shows intent, not a promise.
 
 **Before a public 0.1**
 - Confirm the npm scope and the PyPI name, then publish.
-- Run the workflow and action on GitHub.
 - Test the live adapters against the real services, with a small budget.
 - Watch five people write their first test.
 

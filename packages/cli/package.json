@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "description": "NEURON command line and reporters",
   "license": "Apache-2.0",
+  "homepage": "https://marselotska.github.io/neuron/",
+  "repository": { "type": "git", "url": "git+https://github.com/MarselOtska/neuron.git", "directory": "packages/cli" },
+  "publishConfig": { "access": "public" },
   "type": "module",
   "exports": {
     ".": {

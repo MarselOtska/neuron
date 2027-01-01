@@ -1,6 +1,6 @@
 # Project status
 
-Updated 2026-12-31. Version 0.1.0, not published to npm or deployed. `.github/workflows/pages.yml` puts `site/` on GitHub Pages once the repository is on GitHub; it has not run yet.
+Updated 2027-01-01. Version 0.1.0, not published to npm. The repository is public, and `.github/workflows/pages.yml` publishes `site/` at https://marselotska.github.io/neuron/.
 
 You can write a test, see it fail, inspect the trace, replay it offline and verify the fix. The model lab runs from dataset to LoRA adapter to comparison.
 
@@ -32,9 +32,8 @@ You can write a test, see it fail, inspect the trace, replay it offline and veri
 
 ## Known limitations
 
-- The GitHub Action and workflow ran locally only, never on GitHub.
 - Live provider adapters were tested against a mock server, never a paid API.
-- Only Node 24.13.0 on Apple silicon was tested. Node 22.18, Linux, Windows and CUDA were not.
+- Tested on Node 24.13.0 on Apple silicon, and on Node 22.18 and 24 on Linux in CI. Windows and CUDA were not tested.
 - int8 decoding was about ten times slower than fp32 in the example.
 - Human review was tested with sample files, not with real reviewers.
 - Redaction matches field names and known patterns, so it can miss secrets in free text.
@@ -49,10 +48,10 @@ You can write a test, see it fail, inspect the trace, replay it offline and veri
 | Pull request comments | would give write access to a job that runs contributors' code; the job summary is used instead |
 | Python test API | the Python package covers models only |
 
-## Before going public
+## Still to do
 
 1. Set a private contact in `SECURITY.md` and `CODE_OF_CONDUCT.md`.
-2. Choose package names. `neuron` is taken on npm. `@neuron-ai/*` and `neuron-ai` returned no package, but scope ownership was not checked, nor was `neuron-lab` on PyPI.
-3. Run the Action on GitHub and the adapters against real providers.
+2. Publish to npm as `@neuron-ai/core`, `@neuron-ai/test` and `@neuron-ai/cli`. The packed packages install and run in an empty project. The `neuron-ai` npm organization still has to be created.
+3. Run the adapters against real providers.
 
 Decisions are in [`docs/decisions`](docs/decisions).
